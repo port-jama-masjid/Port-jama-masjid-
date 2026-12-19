@@ -142,7 +142,9 @@
     const yyyy = today.getFullYear();
     const dateStr = `${dd}-${mm}-${yyyy}`;
 
-    const host = 'https://aladhan.com';
+        const sub = 'api.';
+    const host = 'https://' + sub + 'aladhan.com';
+    
     const path = '/v1/timings/' + dateStr + '?latitude=22.4676&longitude=69.0706&method=1&school=1';
 
     fetch(host + path)
