@@ -1,15 +1,17 @@
 {
   "name": "Port Jama Masjid",
   "short_name": "Jama Masjid",
-  "start_url": "./index.html",
+  "start_url": "/Port-jama-masjid-/index.html",
+  "scope": "/Port-jama-masjid-/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#0b6623",
   "icons": [
     {
-      "src": "./image_836ba737 (1).jpg",
+      "src": "/Port-jama-masjid-/logo.png",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
