@@ -131,7 +131,38 @@
   </div>
 
   <script>
+      <script>
     function formatTime12(time24) {
+      let [hours, minutes] = time24.split(':');
+      hours = parseInt(hours, 10);
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12 || 12;
+      return `${hours}:${minutes} ${ampm}`;
+    }
+
+    const apiHost = 'https://aladhan.com';
+    const apiPath = '/v1/timings?latitude=22.4676&longitude=69.0706&method=1&school=1';
+
+    fetch(apiHost + apiPath)
+      .then(response => response.json())
+      .then(data => {
+        const timings = data.data.timings;
+        const hijri = data.data.date.hijri;
+        const readable = data.data.date.readable;
+
+        document.getElementById('date-display').innerText = `${readable} | ${hijri.day} ${hijri.month.en} ${hijri.year} हिजरी`;
+        document.getElementById('fajr').innerText = formatTime12(timings.Fajr);
+        document.getElementById('sunrise').innerText = formatTime12(timings.Sunrise);
+        document.getElementById('dhuhr').innerText = formatTime12(timings.Dhuhr);
+        document.getElementById('asr').innerText = formatTime12(timings.Asr);
+        document.getElementById('maghrib').innerText = formatTime12(timings.Maghrib);
+        document.getElementById('isha').innerText = formatTime12(timings.Isha);
+      })
+      .catch(() => {
+        document.getElementById('date-display').innerText = 'इंटरनेट कनेक्शन जांचें';
+      });
+  </script>
+ {
       let [hours, minutes] = time24.split(':');
       hours = parseInt(hours, 10);
       const ampm = hours >= 12 ? 'PM' : 'AM';
