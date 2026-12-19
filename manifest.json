@@ -8,10 +8,9 @@
   "theme_color": "#0b6623",
   "icons": [
     {
-      "src": "/Port-jama-masjid-/logo.png",
+      "src": "/Port-jama-masjid-/image_fc1944be.jpg",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/jpeg"
     }
   ]
 }
