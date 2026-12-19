@@ -35,7 +35,7 @@
     header p {
       margin: 5px 0 0;
       font-size: 14px;
-      opacity: 0.9;
+      opacity: 0.95;
     }
     .container {
       padding: 15px;
@@ -54,6 +54,11 @@
       margin: 0 0 10px;
       font-size: 18px;
       color: #0b6623;
+    }
+    .card p {
+      margin: 6px 0;
+      line-height: 1.5;
+      font-size: 15px;
     }
     .date-box {
       font-size: 13px;
@@ -92,10 +97,11 @@
 
   <header>
     <h1>🕌 पोर्ट जामा मस्जिद</h1>
-    <p>ओखा पोर्ट, द्वारका, गुजरात (हनफ़ी मसलक)</p>
+    <p>मसलक-ए-आला हज़रत (बरेलवी मसलक) • ओखा पोर्ट</p>
   </header>
 
   <div class="container">
+    <!-- 1. लाइव नमाज़ टाइम टेबल -->
     <div class="card">
       <h2>🕰️ आज का नमाज़ टाइम टेबल (ओखा)</h2>
       <div class="date-box" id="date-display">तारीख लोड हो रही है...</div>
@@ -110,19 +116,33 @@
       <div class="note">* यह वक़्त शुरुआत-ए-नमाज़ (ओखा, गुजरात - हनफ़ी) के मुताबिक रोज़ाना अपने आप अपडेट होता है।</div>
     </div>
 
+    <!-- 2. जुमा की नमाज़ का टाइम -->
     <div class="card">
-      <h2>🕌 जुमा की नमाज़</h2>
-      <p>जुमा की नमाज़ का समय मस्जिद प्रशासन द्वारा घोषित किया जाएगा।</p>
+      <h2>🕌 जुमा की नमाज़ का टाइम</h2>
+      <table>
+        <tr><td>अज़ान-ए-जुमा</td><td class="time">01:00 PM</td></tr>
+        <tr><td>तक़रीर (बयान)</td><td class="time">01:15 PM</td></tr>
+        <tr><td>जमाअत</td><td class="time">01:45 PM</td></tr>
+      </table>
     </div>
 
+    <!-- 3. मस्जिद का पता -->
     <div class="card">
-      <h2>🌙 रमज़ान की जानकारी</h2>
-      <p>सहरी, इफ़्तार और तरावीह का समय यहाँ प्रकाशित किया जाएगा।</p>
+      <h2>📍 मस्जिद का पता</h2>
+      <p><strong>पोर्ट जामा मस्जिद</strong></p>
+      <p>पुलिस थाना के पास, ओखा पोर्ट, द्वारका, गुजरात</p>
     </div>
 
+    <!-- 4. संदेश -->
     <div class="card">
-      <h2>📢 मस्जिद की घोषणाएँ</h2>
-      <p>मस्जिद से संबंधित ज़रूरी सूचनाएँ और धार्मिक कार्यक्रम यहाँ उपलब्ध होंगे।</p>
+      <h2>✨ संदेश</h2>
+      <p>यह मस्जिद <strong>मसलक-ए-आला हज़रत (बरेलवी मसलक)</strong> है।</p>
+    </div>
+
+    <!-- 5. घोषणा -->
+    <div class="card">
+      <h2>📢 ज़रूरी घोषणा</h2>
+      <p>मस्जिद में <strong>ट्रस्टी और इमाम-ए-मस्जिद</strong> की इजाज़त के बगैर कोई एलान या बयान करना सख़्त मना है।</p>
     </div>
   </div>
 
@@ -142,9 +162,8 @@
     const yyyy = today.getFullYear();
     const dateStr = `${dd}-${mm}-${yyyy}`;
 
-        const sub = 'api.';
+    const sub = 'api.';
     const host = 'https://' + sub + 'aladhan.com';
-    
     const path = '/v1/timings/' + dateStr + '?latitude=22.4676&longitude=69.0706&method=1&school=1';
 
     fetch(host + path)
