@@ -1,76 +1,164 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#075b43">
-<title>Port Jama Masjid | Masjid Connect</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Port Jama Masjid | Okha Port</title>
+  <meta name="theme-color" content="#0b6623">
   <link rel="manifest" href="manifest.json">
-<script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js');
-  }
-</script>
-  
-<style>
-  
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f7f4;color:#19352a}
-header{background:#075b43;color:white;text-align:center;padding:30px 15px}
-.logo{font-size:45px}
-h1{margin:8px 0;font-size:27px}
-header p{margin:6px}
-main{max-width:650px;margin:auto;padding:15px}
-.card{background:white;padding:18px;margin:14px 0;border-radius:14px;box-shadow:0 2px 10px #00000012}
-h2{color:#075b43;margin-top:0;font-size:20px}
-table{width:100%;border-collapse:collapse}
-td,th{padding:12px 8px;border-bottom:1px solid #e6eee8;text-align:left}
-th{color:#075b43}
-.time{text-align:right;font-weight:bold}
-.notice{background:#e8f4ed;padding:14px;border-radius:10px;line-height:1.7}
-footer{text-align:center;padding:25px;color:#62756a}
-</style>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f7f5;
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+    header {
+      background: linear-gradient(135deg, #0b6623, #074718);
+      color: white;
+      text-align: center;
+      padding: 22px 15px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+    header p {
+      margin: 5px 0 0;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    .container {
+      padding: 15px;
+      max-width: 600px;
+      margin: auto;
+    }
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border-left: 5px solid #0b6623;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: #0b6623;
+    }
+    .date-box {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 12px;
+      background: #eef6f0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    td {
+      padding: 10px 8px;
+      border-bottom: 1px solid #eee;
+      font-size: 16px;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .time {
+      text-align: right;
+      font-weight: bold;
+      color: #0b6623;
+    }
+    .note {
+      font-size: 12px;
+      color: #666;
+      margin-top: 8px;
+    }
+  </style>
 </head>
 <body>
-<header>
-<div class="logo">🕌</div>
-<h1>पोर्ट जामा मस्जिद</h1>
-<p>Port Jama Masjid</p>
-<p>ओखा पोर्ट, द्वारका, गुजरात</p>
-<p>मस्जिद कनेक्ट | Masjid Connect</p>
-</header>
-<main>
-<section class="card">
-<h2>🕋 नमाज़ का समय</h2>
-<p>हनफ़ी मस्लक के अनुसार</p>
-<table>
-<tr><th>नमाज़</th><th class="time">समय</th></tr>
-<tr><td>फ़ज्र</td><td class="time">अपडेट होना बाकी</td></tr>
-<tr><td>ज़ुहर</td><td class="time">अपडेट होना बाकी</td></tr>
-<tr><td>अस्र (हनफ़ी)</td><td class="time">अपडेट होना बाकी</td></tr>
-<tr><td>मग़रिब</td><td class="time">अपडेट होना बाकी</td></tr>
-<tr><td>इशा</td><td class="time">अपडेट होना बाकी</td></tr>
-</table>
-<p class="notice">नोट: नमाज़ के सही स्थानीय समय मस्जिद प्रशासन द्वारा अपडेट किए जाएंगे।</p>
-</section>
-<section class="card">
-<h2>🕌 जुमा की नमाज़</h2>
-<p>जुमा की नमाज़ का समय मस्जिद प्रशासन द्वारा घोषित किया जाएगा।</p>
-</section>
-<section class="card">
-<h2>🌙 रमज़ान की जानकारी</h2>
-<p>सहरी, इफ़्तार और तरावीह का समय यहाँ प्रकाशित किया जाएगा।</p>
-</section>
-<section class="card">
-<h2>📢 मस्जिद की घोषणाएँ</h2>
-<p>मस्जिद से संबंधित ज़रूरी सूचनाएँ और धार्मिक कार्यक्रम यहाँ उपलब्ध होंगे।</p>
-</section>
-<section class="card">
-<h2>🤲 हमारी मस्जिद</h2>
-<p>पोर्ट जामा मस्जिद, ओखा पोर्ट, द्वारका, गुजरात।</p>
-<p>अल्लाह तआला हमारी मस्जिद को आबाद रखे। आमीन।</p>
-</section>
-</main>
-<footer>Port Jama Masjid<br>Managed by Masjid Administration</footer>
+
+  <header>
+    <h1>🕌 पोर्ट जामा मस्जिद</h1>
+    <p>ओखा पोर्ट, द्वारका, गुजरात (हनफ़ी मसलक)</p>
+  </header>
+
+  <div class="container">
+    <!-- लाइव नमाज़ टाइम टेबल -->
+    <div class="card">
+      <h2>🕰️ आज का नमाज़ टाइम टेबल (ओखा)</h2>
+      <div class="date-box" id="date-display">तारीख लोड हो रही है...</div>
+      <table>
+        <tr><td>फज्र (Fajr)</td><td class="time" id="fajr">--:--</td></tr>
+        <tr><td>तुलू-ए-आफ़ताब (Sunrise)</td><td class="time" id="sunrise">--:--</td></tr>
+        <tr><td>ज़ुहर (Dhuhr)</td><td class="time" id="dhuhr">--:--</td></tr>
+        <tr><td>अस्र - हनफ़ी (Asr)</td><td class="time" id="asr">--:--</td></tr>
+        <tr><td>मगरिब (Maghrib)</td><td class="time" id="maghrib">--:--</td></tr>
+        <tr><td>ईशा (Isha)</td><td class="time" id="isha">--:--</td></tr>
+      </table>
+      <div class="note">* यह वक़्त शुरुआत-ए-नमाज़ (ओखा, गुजरात - हनफ़ी) के मुताबिक रोज़ाना अपने आप अपडेट होता है।</div>
+    </div>
+
+    <!-- जुमा की जानकारी -->
+    <div class="card">
+      <h2>🕌 जुमा की नमाज़</h2>
+      <p>जुमा की नमाज़ का समय मस्जिद प्रशासन द्वारा घोषित किया जाएगा।</p>
+    </div>
+
+    <!-- रमज़ान की जानकारी -->
+    <div class="card">
+      <h2>🌙 रमज़ान की जानकारी</h2>
+      <p>सहरी, इफ़्तार और तरावीह का समय यहाँ प्रकाशित किया जाएगा।</p>
+    </div>
+
+    <!-- मस्जिद की घोषणाएँ -->
+    <div class="card">
+      <h2>📢 मस्जिद की घोषणाएँ</h2>
+      <p>मस्जिद से संबंधित ज़रूरी सूचनाएँ और धार्मिक कार्यक्रम यहाँ उपलब्ध होंगे।</p>
+    </div>
+  </div>
+
+  <script>
+    function formatTime12(time24) {
+      let [hours, minutes] = time24.split(':');
+      hours = parseInt(hours, 10);
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12 || 12;
+      return `${hours}:${minutes} ${ampm}`;
+    }
+
+    // Okha, Gujarat Coordinates (Lat: 22.4676, Lng: 69.0706), Method 1 (Karachi), School 1 (Hanafi)
+    fetch('https://aladhan.com')
+      .then(response => response.json())
+      .then(data => {
+        const timings = data.data.timings;
+        const hijri = data.data.date.hijri;
+        const readable = data.data.date.readable;
+
+        document.getElementById('date-display').innerText = `${readable} | ${hijri.day} ${hijri.month.en} ${hijri.year} हिजरी`;
+        document.getElementById('fajr').innerText = formatTime12(timings.Fajr);
+        document.getElementById('sunrise').innerText = formatTime12(timings.Sunrise);
+        document.getElementById('dhuhr').innerText = formatTime12(timings.Dhuhr);
+        document.getElementById('asr').innerText = formatTime12(timings.Asr);
+        document.getElementById('maghrib').innerText = formatTime12(timings.Maghrib);
+        document.getElementById('isha').innerText = formatTime12(timings.Isha);
+      })
+      .catch(() => {
+        document.getElementById('date-display').innerText = 'इंटरनेट कनेक्शन जांचें';
+      });
+  </script>
+
 </body>
 </html>
