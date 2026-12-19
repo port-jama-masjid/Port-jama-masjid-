@@ -50,10 +50,17 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.06);
       border-left: 5px solid #0b6623;
     }
+    .card.ramadan {
+      border-left: 5px solid #d4af37;
+      background: #fffdf7;
+    }
     .card h2 {
       margin: 0 0 10px;
       font-size: 18px;
       color: #0b6623;
+    }
+    .card.ramadan h2 {
+      color: #9e7b12;
     }
     .card p {
       margin: 6px 0;
@@ -86,6 +93,12 @@
       font-weight: bold;
       color: #0b6623;
     }
+    .time.gold {
+      color: #9e7b12;
+    }
+    .time.warn {
+      color: #b02a37;
+    }
     .note {
       font-size: 12px;
       color: #666;
@@ -101,13 +114,22 @@
   </header>
 
   <div class="container">
-    <!-- 1. लाइव नमाज़ टाइम टेबल -->
+    <!-- 1. रमज़ान शरीफ़ सहरी व इफ़्तार -->
+    <div class="card ramadan">
+      <h2>🌙 रमज़ान शरीफ़ • सहरी व इफ़्तार (ओखा)</h2>
+      <table>
+        <tr><td>ख़त्म-ए-सहरी (Sehri End)</td><td class="time gold" id="sehri">--:--</td></tr>
+        <tr><td>इफ़्तार का वक़्त (Iftar)</td><td class="time gold" id="iftar">--:--</td></tr>
+      </table>
+      <div class="note">* एहतियातन फ़ज्र के वक़्त से 5 मिनट पहले सहरी बंद कर दें।</div>
+    </div>
+
+    <!-- 2. लाइव नमाज़ टाइम टेबल -->
     <div class="card">
       <h2>🕰️ आज का नमाज़ टाइम टेबल (ओखा)</h2>
       <div class="date-box" id="date-display">तारीख लोड हो रही है...</div>
       <table>
         <tr><td>फज्र (Fajr)</td><td class="time" id="fajr">--:--</td></tr>
-        <tr><td>तुलू-ए-आफ़ताब (Sunrise)</td><td class="time" id="sunrise">--:--</td></tr>
         <tr><td>ज़ुहर (Dhuhr)</td><td class="time" id="dhuhr">--:--</td></tr>
         <tr><td>अस्र - हनफ़ी (Asr)</td><td class="time" id="asr">--:--</td></tr>
         <tr><td>मगरिब (Maghrib)</td><td class="time" id="maghrib">--:--</td></tr>
@@ -116,7 +138,18 @@
       <div class="note">* यह वक़्त शुरुआत-ए-नमाज़ (ओखा, गुजरात - हनफ़ी) के मुताबिक रोज़ाना अपने आप अपडेट होता है।</div>
     </div>
 
-    <!-- 2. जुमा की नमाज़ का टाइम -->
+    <!-- 3. तुलूअ, ज़वाल और ग़ुरूब आफ़ताब -->
+    <div class="card">
+      <h2>☀️ तुलूअ, ज़वाल और ग़ुरूब आफ़ताब</h2>
+      <table>
+        <tr><td>तुलूअ आफ़ताब (सूर्योदय)</td><td class="time" id="sunrise">--:--</td></tr>
+        <tr><td>वक़्त-ए-ज़वाल (मकरूह वक़्त)</td><td class="time warn" id="zawal">--:--</td></tr>
+        <tr><td>ग़ुरूब आफ़ताब (सूर्यास्त)</td><td class="time" id="sunset">--:--</td></tr>
+      </table>
+      <div class="note">* तुलूअ के 20 मिनट बाद तक, ज़वाल के दौरान और ग़ुरूब से 20 मिनट पहले कोई नमाज़ न पढ़ें।</div>
+    </div>
+
+    <!-- 4. जुमा की नमाज़ का टाइम -->
     <div class="card">
       <h2>🕌 जुमा की नमाज़ का टाइम</h2>
       <table>
@@ -126,20 +159,20 @@
       </table>
     </div>
 
-    <!-- 3. मस्जिद का पता -->
+    <!-- 5. मस्जिद का पता -->
     <div class="card">
       <h2>📍 मस्जिद का पता</h2>
       <p><strong>पोर्ट जामा मस्जिद</strong></p>
       <p>पुलिस थाना के पास, ओखा पोर्ट, द्वारका, गुजरात</p>
     </div>
 
-    <!-- 4. संदेश -->
+    <!-- 6. संदेश -->
     <div class="card">
       <h2>✨ संदेश</h2>
       <p>यह मस्जिद <strong>मसलक-ए-आला हज़रत (बरेलवी मसलक)</strong> है।</p>
     </div>
 
-    <!-- 5. घोषणा -->
+    <!-- 7. घोषणा -->
     <div class="card">
       <h2>📢 ज़रूरी घोषणा</h2>
       <p>मस्जिद में <strong>ट्रस्टी और इमाम-ए-मस्जिद</strong> की इजाज़त के बगैर कोई एलान या बयान करना सख़्त मना है।</p>
@@ -147,10 +180,16 @@
   </div>
 
   <script>
-    function formatTime12(time24) {
+    function parseMinutes(time24) {
       let cleanTime = time24.split(' ')[0];
-      let [hours, minutes] = cleanTime.split(':');
-      hours = parseInt(hours, 10);
+      let [hours, minutes] = cleanTime.split(':').map(Number);
+      return hours * 60 + minutes;
+    }
+
+    function minutesTo12(totalMins) {
+      totalMins = (totalMins + 1440) % 1440;
+      let hours = Math.floor(totalMins / 60);
+      let minutes = String(totalMins % 60).padStart(2, '0');
       const ampm = hours >= 12 ? 'PM' : 'AM';
       hours = hours % 12 || 12;
       return `${hours}:${minutes} ${ampm}`;
@@ -174,13 +213,30 @@
           const h = data.data.date.hijri;
           const r = data.data.date.readable;
 
+          const fajrM = parseMinutes(t.Fajr);
+          const sunriseM = parseMinutes(t.Sunrise);
+          const dhuhrM = parseMinutes(t.Dhuhr);
+          const asrM = parseMinutes(t.Asr);
+          const maghribM = parseMinutes(t.Maghrib);
+          const ishaM = parseMinutes(t.Isha);
+
           document.getElementById('date-display').innerText = `${r} | ${h.day} ${h.month.en} ${h.year} हिजरी`;
-          document.getElementById('fajr').innerText = formatTime12(t.Fajr);
-          document.getElementById('sunrise').innerText = formatTime12(t.Sunrise);
-          document.getElementById('dhuhr').innerText = formatTime12(t.Dhuhr);
-          document.getElementById('asr').innerText = formatTime12(t.Asr);
-          document.getElementById('maghrib').innerText = formatTime12(t.Maghrib);
-          document.getElementById('isha').innerText = formatTime12(t.Isha);
+          
+          // सहरी (फ़ज्र से 5 मिनट पहले एहतियातन) और इफ़्तार (मगरिब)
+          document.getElementById('sehri').innerText = minutesTo12(fajrM - 5);
+          document.getElementById('iftar').innerText = minutesTo12(maghribM);
+
+          // 5 वक़्त की नमाज़
+          document.getElementById('fajr').innerText = minutesTo12(fajrM);
+          document.getElementById('dhuhr').innerText = minutesTo12(dhuhrM);
+          document.getElementById('asr').innerText = minutesTo12(asrM);
+          document.getElementById('maghrib').innerText = minutesTo12(maghribM);
+          document.getElementById('isha').innerText = minutesTo12(ishaM);
+
+          // तुलूअ, ज़वाल (ज़ुहर से 15 मिनट पहले से ज़ुहर तक) और ग़ुरूब
+          document.getElementById('sunrise').innerText = minutesTo12(sunriseM);
+          document.getElementById('zawal').innerText = `${minutesTo12(dhuhrM - 15)} से ${minutesTo12(dhuhrM)}`;
+          document.getElementById('sunset').innerText = minutesTo12(maghribM);
         }
       })
       .catch(() => {
