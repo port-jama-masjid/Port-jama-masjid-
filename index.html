@@ -96,7 +96,6 @@
   </header>
 
   <div class="container">
-    <!-- लाइव नमाज़ टाइम टेबल -->
     <div class="card">
       <h2>🕰️ आज का नमाज़ टाइम टेबल (ओखा)</h2>
       <div class="date-box" id="date-display">तारीख लोड हो रही है...</div>
@@ -111,19 +110,16 @@
       <div class="note">* यह वक़्त शुरुआत-ए-नमाज़ (ओखा, गुजरात - हनफ़ी) के मुताबिक रोज़ाना अपने आप अपडेट होता है।</div>
     </div>
 
-    <!-- जुमा की जानकारी -->
     <div class="card">
       <h2>🕌 जुमा की नमाज़</h2>
       <p>जुमा की नमाज़ का समय मस्जिद प्रशासन द्वारा घोषित किया जाएगा।</p>
     </div>
 
-    <!-- रमज़ान की जानकारी -->
     <div class="card">
       <h2>🌙 रमज़ान की जानकारी</h2>
       <p>सहरी, इफ़्तार और तरावीह का समय यहाँ प्रकाशित किया जाएगा।</p>
     </div>
 
-    <!-- मस्जिद की घोषणाएँ -->
     <div class="card">
       <h2>📢 मस्जिद की घोषणाएँ</h2>
       <p>मस्जिद से संबंधित ज़रूरी सूचनाएँ और धार्मिक कार्यक्रम यहाँ उपलब्ध होंगे।</p>
@@ -132,63 +128,43 @@
 
   <script>
     function formatTime12(time24) {
-      let [hours, minutes] = time24.split(':');
+      let cleanTime = time24.split(' ')[0];
+      let [hours, minutes] = cleanTime.split(':');
       hours = parseInt(hours, 10);
       const ampm = hours >= 12 ? 'PM' : 'AM';
       hours = hours % 12 || 12;
       return `${hours}:${minutes} ${ampm}`;
     }
 
-    const apiHost = 'https://api.aladhan.com';
-    const apiPath = '/v1/timings?latitude=22.4676&longitude=69.0706&method=1&school=1';
+    const today = new Date();
+    const dd = String(today.getDate()).padStart(2, '0');
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const yyyy = today.getFullYear();
+    const dateStr = `${dd}-${mm}-${yyyy}`;
 
-    fetch(apiHost + apiPath)
-      .then(response => response.json())
+    const host = 'https://aladhan.com';
+    const path = '/v1/timings/' + dateStr + '?latitude=22.4676&longitude=69.0706&method=1&school=1';
+
+    fetch(host + path)
+      .then(res => res.json())
       .then(data => {
-        const timings = data.data.timings;
-        const hijri = data.data.date.hijri;
-        const readable = data.data.date.readable;
+        if (data && data.data && data.data.timings) {
+          const t = data.data.timings;
+          const h = data.data.date.hijri;
+          const r = data.data.date.readable;
 
-        document.getElementById('date-display').innerText = `${readable} | ${hijri.day} ${hijri.month.en} ${hijri.year} हिजरी`;
-        document.getElementById('fajr').innerText = formatTime12(timings.Fajr);
-        document.getElementById('sunrise').innerText = formatTime12(timings.Sunrise);
-        document.getElementById('dhuhr').innerText = formatTime12(timings.Dhuhr);
-        document.getElementById('asr').innerText = formatTime12(timings.Asr);
-        document.getElementById('maghrib').innerText = formatTime12(timings.Maghrib);
-        document.getElementById('isha').innerText = formatTime12(timings.Isha);
+          document.getElementById('date-display').innerText = `${r} | ${h.day} ${h.month.en} ${h.year} हिजरी`;
+          document.getElementById('fajr').innerText = formatTime12(t.Fajr);
+          document.getElementById('sunrise').innerText = formatTime12(t.Sunrise);
+          document.getElementById('dhuhr').innerText = formatTime12(t.Dhuhr);
+          document.getElementById('asr').innerText = formatTime12(t.Asr);
+          document.getElementById('maghrib').innerText = formatTime12(t.Maghrib);
+          document.getElementById('isha').innerText = formatTime12(t.Isha);
+        }
       })
       .catch(() => {
-        document.getElementById('date-display').innerText = 'इंटरनेट कनेक्शन जांचें';
+        document.getElementById('date-display').innerText = 'लोड नहीं हो सका (रीफ्रेश करें)';
       });
   </script>
- {
-      let [hours, minutes] = time24.split(':');
-      hours = parseInt(hours, 10);
-      const ampm = hours >= 12 ? 'PM' : 'AM';
-      hours = hours % 12 || 12;
-      return `${hours}:${minutes} ${ampm}`;
-    }
-
-    // Okha, Gujarat Coordinates (Lat: 22.4676, Lng: 69.0706), Method 1 (Karachi), School 1 (Hanafi)
-    fetch('https://aladhan.com')
-      .then(response => response.json())
-      .then(data => {
-        const timings = data.data.timings;
-        const hijri = data.data.date.hijri;
-        const readable = data.data.date.readable;
-
-        document.getElementById('date-display').innerText = `${readable} | ${hijri.day} ${hijri.month.en} ${hijri.year} हिजरी`;
-        document.getElementById('fajr').innerText = formatTime12(timings.Fajr);
-        document.getElementById('sunrise').innerText = formatTime12(timings.Sunrise);
-        document.getElementById('dhuhr').innerText = formatTime12(timings.Dhuhr);
-        document.getElementById('asr').innerText = formatTime12(timings.Asr);
-        document.getElementById('maghrib').innerText = formatTime12(timings.Maghrib);
-        document.getElementById('isha').innerText = formatTime12(timings.Isha);
-      })
-      .catch(() => {
-        document.getElementById('date-display').innerText = 'इंटरनेट कनेक्शन जांचें';
-      });
-  </script>
-
 </body>
 </html>
