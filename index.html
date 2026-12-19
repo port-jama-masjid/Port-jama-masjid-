@@ -131,7 +131,6 @@
   </div>
 
   <script>
-      <script>
     function formatTime12(time24) {
       let [hours, minutes] = time24.split(':');
       hours = parseInt(hours, 10);
@@ -140,7 +139,7 @@
       return `${hours}:${minutes} ${ampm}`;
     }
 
-    const apiHost = 'https://aladhan.com';
+    const apiHost = 'https://api.aladhan.com';
     const apiPath = '/v1/timings?latitude=22.4676&longitude=69.0706&method=1&school=1';
 
     fetch(apiHost + apiPath)
